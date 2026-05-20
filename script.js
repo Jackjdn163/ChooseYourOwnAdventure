@@ -3,7 +3,7 @@ const scenes = {
     issue: "Issue 01",
     path: "Origin",
     title: "The Day the Clock Stopped",
-    visual: "scene-intro",
+    visual: "scene-intro scene-storage-room",
     text: [
       "You stay late after school helping clean the old theater storage room while rain pounds against the windows outside. As you move broken props and dusty boxes, you notice a silver stopwatch hidden beneath a collapsed shelf.",
       "The second you pick it up, everything freezes. The rain outside hangs motionless in the air, the lights stop flickering, and even the dust around you stops moving.",
@@ -26,7 +26,7 @@ const scenes = {
     issue: "Issue 02",
     path: "Past Timeline",
     title: "Back in Time",
-    visual: "scene-past",
+    visual: "scene-past scene-chernobyl-road",
     text: [
       "The world tears apart into blinding light. Buildings shift, cars change, and years peel away until you stumble onto a dusty road beneath a gray sky.",
       "Old Soviet vehicles roll past. In the distance, smokestacks rise above the Chernobyl Nuclear Power Plant. The stopwatch confirms the date: one week before the 1986 disaster.",
@@ -49,7 +49,7 @@ const scenes = {
     issue: "Finale 1A",
     path: "History Rewritten",
     title: "Tell the Authorities",
-    visual: "scene-past scene-ending-good",
+    visual: "scene-past scene-warn-authorities scene-ending-good",
     text: [
       "You force yourself into the power plant administration building. The officials laugh at first, but their expressions change as you reveal details nobody outside the plant should know.",
       "Engineers rush to inspect the systems you describe. Hours later, the dangerous test is canceled and emergency repairs begin. The disaster never happens.",
@@ -61,7 +61,7 @@ const scenes = {
     issue: "Finale 1B",
     path: "The Timeline Holds",
     title: "Keep Quiet",
-    visual: "scene-past scene-ending-dark",
+    visual: "scene-past scene-reactor-night scene-ending-dark",
     text: [
       "Fear overwhelms you, so you stay silent. For an entire week, every worker you pass becomes another person you know is doomed.",
       "When the night of the disaster arrives, the explosion shakes the ground while a pillar of fire erupts into the sky. Sirens scream as radioactive smoke rises above the reactor.",
@@ -73,7 +73,7 @@ const scenes = {
     issue: "Issue 02",
     path: "Future Timeline",
     title: "To the Future",
-    visual: "scene-future",
+    visual: "scene-future scene-savior-city",
     text: [
       "You press the forward button and the world explodes into motion. Buildings rise and collapse, oceans shift, and impossible cities flash beneath you.",
       "You land in an enormous city filled with glowing skyscrapers and silent drones. A crowd stares in shock. Then you see it: a giant statue of yourself labeled THE SAVIOR OF HUMANITY.",
@@ -96,7 +96,7 @@ const scenes = {
     issue: "Finale 2A",
     path: "A Hero Runs",
     title: "Stay in the Future",
-    visual: "scene-future scene-ending-dark",
+    visual: "scene-future scene-outbreak-city scene-ending-dark",
     text: [
       "Terror takes control, so you stay. At first, the advanced world feels incredible. Peaceful cities, impossible technology, and people who view you as a legend surround you.",
       "Then new outbreaks appear across the city feeds. Scientists struggle to contain them while governments collapse under panic. Without your sacrifice, the cure is never discovered.",
@@ -108,7 +108,7 @@ const scenes = {
     issue: "Finale 2B",
     path: "The Cure",
     title: "Return to Fulfill Your Destiny",
-    visual: "scene-future scene-ending-good",
+    visual: "scene-future scene-hospital-cure scene-ending-good",
     text: [
       "You stare at your statue, accept the future waiting for you, and press the stopwatch. Instantly, you return to the theater storage room as rain continues outside.",
       "Years pass. You study medicine and disease research with relentless focus. When the outbreak begins, hospitals overflow and cities panic, but this time you are prepared.",
@@ -171,7 +171,9 @@ function renderScene(sceneId, direction = "forward") {
 
   renderProgress();
   backButton.disabled = historyStack.length === 0;
-  window.location.hash = sceneId;
+  if (window.location.hash !== `#${sceneId}`) {
+    window.history.pushState(null, "", `#${sceneId}`);
+  }
 }
 
 function makeParagraph(text) {
@@ -249,6 +251,14 @@ window.addEventListener("keydown", (event) => {
       historyStack.push(currentScene);
       renderScene(choice.target);
     }
+  }
+});
+
+window.addEventListener("hashchange", () => {
+  const sceneId = window.location.hash.replace("#", "");
+  if (scenes[sceneId] && sceneId !== currentScene) {
+    historyStack = [];
+    renderScene(sceneId, "back");
   }
 });
 
