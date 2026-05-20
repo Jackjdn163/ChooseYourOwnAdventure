@@ -1502,6 +1502,530 @@ button {
   content: "CURE";
 }
 
+/* Final art-direction pass: big readable scenes, fewer objects, clearer story beats. */
+.scene-chernobyl-road .scene-city,
+.scene-warn-authorities .scene-city,
+.scene-reactor-night .scene-city,
+.scene-savior-city .scene-city,
+.scene-outbreak-city .scene-city,
+.scene-hospital-cure .scene-city,
+.scene-chernobyl-road > .scene-effects::before,
+.scene-chernobyl-road > .scene-effects::after,
+.scene-warn-authorities > .scene-effects::before,
+.scene-warn-authorities > .scene-effects::after,
+.scene-reactor-night > .scene-effects::before,
+.scene-reactor-night > .scene-effects::after,
+.scene-savior-city > .scene-effects::before,
+.scene-savior-city > .scene-effects::after,
+.scene-outbreak-city > .scene-effects::before,
+.scene-outbreak-city > .scene-effects::after,
+.scene-hospital-cure > .scene-effects::before,
+.scene-hospital-cure > .scene-effects::after {
+  display: none;
+}
+
+.scene-chernobyl-road .scene-effects,
+.scene-warn-authorities .scene-effects,
+.scene-reactor-night .scene-effects,
+.scene-savior-city .scene-effects,
+.scene-outbreak-city .scene-effects,
+.scene-hospital-cure .scene-effects {
+  opacity: 0.28;
+  background:
+    radial-gradient(rgba(255, 250, 240, 0.26) 1px, transparent 1.5px),
+    linear-gradient(70deg, transparent 0 48%, rgba(255, 250, 240, 0.44) 49% 50%, transparent 51%);
+  background-size: 8px 8px, auto;
+}
+
+.scene-chernobyl-road .scene-sky {
+  background:
+    radial-gradient(circle at 17% 19%, rgba(255, 250, 240, 0.62), transparent 10%),
+    linear-gradient(180deg, #9fa8aa 0%, #d0c49d 53%, #6b684d 100%);
+}
+
+.scene-chernobyl-road .scene-object-main {
+  left: 34%;
+  bottom: 19%;
+  width: 57%;
+  height: 43%;
+  border: 0;
+  background:
+    radial-gradient(ellipse at 16% 100%, #b9c0bd 0 26%, #2b302d 27% 58%, transparent 59%),
+    radial-gradient(ellipse at 77% 100%, #b9c0bd 0 26%, #2b302d 27% 58%, transparent 59%),
+    linear-gradient(#2a2e2b, #0f100e);
+  clip-path: polygon(0 100%, 0 61%, 12% 61%, 12% 33%, 24% 33%, 24% 61%, 35% 61%, 35% 19%, 42% 19%, 42% 61%, 50% 61%, 50% 0, 57% 0, 57% 61%, 68% 61%, 68% 29%, 82% 29%, 82% 61%, 100% 61%, 100% 100%);
+  filter: drop-shadow(10px 10px 0 var(--black));
+}
+
+.scene-chernobyl-road .scene-object-main::before {
+  left: 37%;
+  top: -17%;
+  width: 40%;
+  height: 28%;
+  background:
+    radial-gradient(ellipse at 26% 66%, rgba(70, 72, 65, 0.72), transparent 57%),
+    radial-gradient(ellipse at 69% 40%, rgba(70, 72, 65, 0.58), transparent 59%);
+}
+
+.scene-chernobyl-road .scene-object-secondary {
+  left: -8%;
+  right: -8%;
+  bottom: -5%;
+  height: 33%;
+  border: 0;
+  background:
+    linear-gradient(82deg, transparent 0 36%, rgba(255, 250, 240, 0.38) 37% 39%, transparent 40%),
+    linear-gradient(98deg, transparent 0 58%, rgba(255, 250, 240, 0.28) 59% 61%, transparent 62%),
+    linear-gradient(#7b7052, #2d2922);
+  transform: skewY(-2deg);
+}
+
+.scene-chernobyl-road .scene-object-detail {
+  left: 9%;
+  bottom: 19%;
+  width: 31%;
+  height: 15%;
+  border: 5px solid var(--black);
+  border-radius: 10px 20px 7px 7px;
+  background:
+    radial-gradient(circle at 17% 105%, var(--black) 0 12%, transparent 13%),
+    radial-gradient(circle at 82% 105%, var(--black) 0 12%, transparent 13%),
+    linear-gradient(90deg, #837b60, #323a31);
+  box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.32);
+}
+
+.scene-chernobyl-road .scene-object-detail::before {
+  left: 18%;
+  top: 23%;
+  width: 38%;
+  height: 25%;
+  background: rgba(216, 251, 255, 0.48);
+  clip-path: polygon(0 100%, 32% 0, 100% 0, 100% 100%);
+}
+
+.scene-chernobyl-road .scene-object-accent {
+  right: 9%;
+  bottom: 16%;
+  width: 17%;
+  height: 18%;
+  border: 5px solid var(--black);
+  background:
+    radial-gradient(circle at 50% 58%, var(--black) 0 8%, transparent 9%),
+    conic-gradient(from 30deg, var(--black) 0 18%, transparent 18% 34%, var(--black) 34% 52%, transparent 52% 68%, var(--black) 68% 84%, transparent 84%),
+    #ffd56f;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(6px 6px 0 var(--black));
+}
+
+.scene-chernobyl-road .scene-object-label {
+  right: 15%;
+  bottom: 8%;
+}
+
+.scene-warn-authorities .scene-sky {
+  background:
+    radial-gradient(circle at 78% 15%, rgba(255, 250, 240, 0.7), transparent 11%),
+    linear-gradient(180deg, #718692 0%, #b9b79b 55%, #655d44 100%);
+}
+
+.scene-warn-authorities .scene-object-main {
+  left: 7%;
+  bottom: 13%;
+  width: 59%;
+  height: 44%;
+  border: 6px solid var(--black);
+  background:
+    linear-gradient(90deg, transparent 0 9%, rgba(255, 250, 240, 0.45) 9% 17%, transparent 17% 31%, rgba(255, 250, 240, 0.45) 31% 39%, transparent 39% 53%, rgba(255, 250, 240, 0.45) 53% 61%, transparent 61%),
+    linear-gradient(#596b70, #2a3335);
+  clip-path: polygon(0 100%, 0 35%, 17% 35%, 17% 0, 100% 0, 100% 100%);
+  box-shadow: 10px 10px 0 var(--black);
+}
+
+.scene-warn-authorities .scene-object-secondary {
+  right: 9%;
+  top: 10%;
+  width: 29%;
+  height: 38%;
+  border: 5px solid var(--black);
+  background:
+    linear-gradient(var(--red), var(--red)) 50% 18% / 58% 8% no-repeat,
+    linear-gradient(var(--black), var(--black)) 50% 43% / 72% 5% no-repeat,
+    linear-gradient(var(--black), var(--black)) 50% 60% / 58% 5% no-repeat,
+    linear-gradient(var(--black), var(--black)) 50% 77% / 68% 5% no-repeat,
+    linear-gradient(#fffaf0, #fff2d0);
+  box-shadow: 8px 8px 0 var(--black);
+  transform: rotate(5deg);
+}
+
+.scene-warn-authorities .scene-object-detail {
+  left: 14%;
+  top: 16%;
+  width: 42%;
+  height: 23%;
+  border: 5px solid var(--black);
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 8px 8px 0 var(--black);
+}
+
+.scene-warn-authorities .scene-object-detail::before {
+  left: 14%;
+  top: 45%;
+  width: 70%;
+  height: 8%;
+  background: var(--black);
+  box-shadow: 0 -14px 0 var(--red), 0 14px 0 var(--black);
+}
+
+.scene-warn-authorities .scene-object-accent {
+  right: 12%;
+  bottom: 12%;
+  width: 25%;
+  height: 18%;
+  border: 5px solid var(--black);
+  background:
+    linear-gradient(90deg, transparent 0 42%, var(--red) 42% 58%, transparent 58%),
+    linear-gradient(0deg, transparent 0 42%, var(--red) 42% 58%, transparent 58%),
+    #fff2d0;
+  box-shadow: 7px 7px 0 var(--black);
+}
+
+.scene-warn-authorities .scene-object-label {
+  right: 13%;
+  bottom: 34%;
+}
+
+.scene-reactor-night .scene-sky {
+  background:
+    radial-gradient(circle at 58% 31%, rgba(255, 213, 111, 0.88), transparent 11%),
+    radial-gradient(circle at 61% 37%, rgba(228, 55, 55, 0.85), transparent 25%),
+    linear-gradient(180deg, #111622 0%, #261719 56%, #070606 100%);
+}
+
+.scene-reactor-night .scene-object-main {
+  left: 10%;
+  bottom: 10%;
+  width: 75%;
+  height: 42%;
+  border: 0;
+  background: linear-gradient(#1a1110, #050404);
+  clip-path: polygon(0 100%, 0 68%, 15% 68%, 15% 32%, 27% 32%, 27% 68%, 39% 68%, 39% 0, 47% 0, 47% 68%, 57% 68%, 57% 12%, 65% 12%, 65% 68%, 100% 68%, 100% 100%);
+  filter: drop-shadow(10px 10px 0 var(--black));
+}
+
+.scene-reactor-night .scene-object-secondary {
+  left: 42%;
+  top: 7%;
+  width: 40%;
+  height: 58%;
+  background:
+    radial-gradient(ellipse at 50% 14%, rgba(255, 250, 240, 0.95) 0 8%, transparent 9%),
+    radial-gradient(ellipse at 50% 24%, rgba(255, 213, 111, 0.98) 0 20%, transparent 21%),
+    radial-gradient(ellipse at 50% 40%, rgba(228, 55, 55, 0.88) 0 31%, transparent 32%),
+    linear-gradient(90deg, transparent 0 39%, #f75a2f 40% 60%, transparent 61%);
+  filter: drop-shadow(0 0 28px rgba(228, 55, 55, 0.95));
+}
+
+.scene-reactor-night .scene-object-detail {
+  left: 8%;
+  top: 11%;
+  width: 15%;
+  height: 15%;
+}
+
+.scene-reactor-night .scene-object-accent {
+  right: 7%;
+  top: 12%;
+  width: 33%;
+  height: 29%;
+}
+
+.scene-reactor-night .scene-object-label {
+  left: 7%;
+  top: 31%;
+}
+
+.scene-savior-city .scene-sky {
+  background:
+    radial-gradient(circle at 78% 16%, rgba(51, 214, 255, 0.72), transparent 12%),
+    linear-gradient(180deg, #071525 0%, #1e4c85 55%, #12c6d8 100%);
+}
+
+.scene-savior-city .scene-object-main {
+  left: 38%;
+  bottom: 18%;
+  width: 25%;
+  height: 48%;
+  border: 5px solid var(--black);
+  background:
+    radial-gradient(circle at 50% 12%, #fffaf0 0 12%, transparent 13%),
+    linear-gradient(90deg, transparent 0 33%, #d8fbff 34% 66%, transparent 67%),
+    linear-gradient(#91aebf, #4c6275);
+  clip-path: polygon(36% 0, 64% 0, 72% 27%, 100% 47%, 78% 62%, 72% 100%, 28% 100%, 22% 62%, 0 47%, 28% 27%);
+  box-shadow: 8px 8px 0 var(--black), 0 0 28px rgba(51, 214, 255, 0.65);
+}
+
+.scene-savior-city .scene-object-secondary {
+  left: 25%;
+  bottom: 9%;
+  width: 51%;
+  height: 12%;
+}
+
+.scene-savior-city .scene-object-detail,
+.scene-savior-city .scene-object-accent {
+  width: 27%;
+  height: 12%;
+  border: 5px solid var(--black);
+  border-radius: 999px 999px 18px 18px;
+  background:
+    radial-gradient(circle at 20% 70%, var(--cyan) 0 6%, transparent 7%),
+    radial-gradient(circle at 50% 78%, var(--cyan) 0 6%, transparent 7%),
+    radial-gradient(circle at 80% 70%, var(--cyan) 0 6%, transparent 7%),
+    linear-gradient(90deg, #fffaf0, #7bbcff 55%, #46586d);
+  box-shadow: 7px 7px 0 var(--black);
+}
+
+.scene-savior-city .scene-object-detail {
+  left: 6%;
+  top: 17%;
+}
+
+.scene-savior-city .scene-object-accent {
+  right: 7%;
+  top: 26%;
+}
+
+.scene-savior-city .scene-object-label {
+  left: 31%;
+  bottom: 6%;
+}
+
+.scene-outbreak-city .scene-sky {
+  background:
+    radial-gradient(circle at 28% 18%, rgba(83, 200, 111, 0.58), transparent 13%),
+    radial-gradient(circle at 80% 24%, rgba(228, 55, 55, 0.58), transparent 12%),
+    linear-gradient(180deg, #111827 0%, #2b3438 55%, #112119 100%);
+}
+
+.scene-outbreak-city .scene-object-main {
+  left: 9%;
+  top: 13%;
+  width: 46%;
+  height: 35%;
+}
+
+.scene-outbreak-city .scene-object-main::before {
+  left: 9%;
+  bottom: 11%;
+  width: 82%;
+  height: 8%;
+  background: var(--green);
+  box-shadow: 0 -32px 0 -1px var(--red), 0 -62px 0 -1px var(--green);
+}
+
+.scene-outbreak-city .scene-object-secondary {
+  right: 9%;
+  bottom: 13%;
+  width: 29%;
+  height: 45%;
+  background:
+    radial-gradient(circle at 50% 12%, #2d3739 0 10%, transparent 11%),
+    linear-gradient(90deg, transparent 0 33%, #4d555f 34% 66%, transparent 67%),
+    linear-gradient(#424a4f, #14171b);
+}
+
+.scene-outbreak-city .scene-object-detail {
+  left: 15%;
+  bottom: 18%;
+  width: 21%;
+  height: 21%;
+}
+
+.scene-outbreak-city .scene-object-accent {
+  left: 42%;
+  bottom: 11%;
+  width: 28%;
+  height: 18%;
+}
+
+.scene-outbreak-city .scene-object-label {
+  right: 10%;
+  top: 15%;
+}
+
+.scene-hospital-cure .scene-sky {
+  background:
+    radial-gradient(circle at 75% 16%, rgba(255, 250, 240, 0.88), transparent 12%),
+    linear-gradient(180deg, #d8fbff 0%, #78a7d8 52%, #eef7fb 100%);
+}
+
+.scene-hospital-cure .scene-object-main {
+  left: 8%;
+  bottom: 12%;
+  width: 50%;
+  height: 25%;
+}
+
+.scene-hospital-cure .scene-object-main::before {
+  left: 12%;
+  top: -37%;
+  width: 45%;
+  height: 42%;
+  border: 5px solid var(--black);
+  border-radius: 999px 999px 10px 10px;
+  background: linear-gradient(#fffaf0, #bdefff);
+  box-shadow: 6px 6px 0 var(--black);
+}
+
+.scene-hospital-cure .scene-object-secondary {
+  right: 10%;
+  top: 13%;
+  width: 22%;
+  height: 38%;
+}
+
+.scene-hospital-cure .scene-object-detail {
+  right: 8%;
+  bottom: 14%;
+  width: 31%;
+  height: 18%;
+}
+
+.scene-hospital-cure .scene-object-accent {
+  left: 18%;
+  top: 14%;
+  width: 18%;
+  height: 32%;
+}
+
+.scene-hospital-cure .scene-object-label {
+  left: 16%;
+  bottom: 40%;
+}
+
+.scene-svg {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.scene-chernobyl-road .svg-past,
+.scene-warn-authorities .svg-authorities,
+.scene-reactor-night .svg-reactor,
+.scene-savior-city .svg-future,
+.scene-outbreak-city .svg-outbreak,
+.scene-hospital-cure .svg-hospital {
+  display: block;
+}
+
+.scene-chernobyl-road .scene-object,
+.scene-warn-authorities .scene-object,
+.scene-reactor-night .scene-object,
+.scene-savior-city .scene-object,
+.scene-outbreak-city .scene-object,
+.scene-hospital-cure .scene-object {
+  display: none;
+}
+
+.scene-svg path,
+.scene-svg rect,
+.scene-svg circle {
+  stroke: var(--black);
+  stroke-linejoin: round;
+  stroke-width: 6px;
+}
+
+.scene-svg text {
+  fill: var(--black);
+  font-family: "Trebuchet MS", "Arial Black", Arial, sans-serif;
+  font-weight: 900;
+  paint-order: stroke;
+  stroke: var(--white);
+  stroke-width: 5px;
+}
+
+.svg-ground { fill: #6c664d; }
+.svg-road { fill: #38332c; }
+.svg-road-line { fill: rgba(255, 250, 240, 0.7); stroke: none; }
+.svg-smoke { fill: rgba(84, 86, 78, 0.55); stroke: none; }
+.svg-plant { fill: #202521; }
+.svg-tower { fill: #aab0aa; }
+.svg-car { fill: #6f725e; }
+.svg-wheel { fill: var(--black); }
+.svg-window { fill: rgba(216, 251, 255, 0.62); }
+.svg-sign { fill: #ffd56f; }
+.svg-sign-dot { fill: var(--black); stroke: none; }
+.svg-date { font-size: 54px; }
+
+.svg-wall { fill: #7d8f96; }
+.svg-screen { fill: #101820; }
+.svg-wave,
+.svg-chart,
+.svg-heartline,
+.svg-paper-line,
+.svg-siren-ray,
+.svg-virus-spikes,
+.svg-crack,
+.svg-crack-red,
+.svg-iv {
+  fill: none;
+  stroke-linecap: round;
+}
+.svg-wave,
+.svg-chart,
+.svg-heartline { stroke: var(--green); stroke-width: 8px; }
+.svg-warning { fill: #ffd56f; }
+.svg-console { fill: #2b373b; }
+.svg-button-red { fill: var(--red); }
+.svg-button-green { fill: var(--green); }
+.svg-button-blue { fill: var(--cyan); }
+.svg-paper { fill: #fffaf0; }
+.svg-paper-line { stroke: var(--black); stroke-width: 7px; }
+.svg-stamp { fill: var(--red); font-size: 36px; }
+.svg-person { fill: #15110d; }
+.svg-caption { font-size: 34px; }
+
+.svg-night { fill: #08090f; }
+.svg-fire-glow { fill: rgba(228, 55, 55, 0.72); stroke: none; }
+.svg-fire { fill: #ffd56f; }
+.svg-plant-dark { fill: #080606; }
+.svg-crack,
+.svg-crack-red { stroke: #ffd56f; stroke-width: 9px; }
+.svg-siren { fill: var(--red); }
+.svg-siren-ray { stroke: var(--red); stroke-width: 9px; }
+.svg-alert-text { fill: var(--red); font-size: 38px; }
+
+.svg-future-sky { fill: rgba(10, 34, 66, 0.34); stroke: none; }
+.svg-skyline { fill: #07111c; }
+.svg-statue { fill: #8ea8b8; }
+.svg-statue-head { fill: #b7c9d1; }
+.svg-pedestal { fill: #ffd56f; }
+.svg-ship,
+.svg-ship-small { fill: #d8fbff; }
+
+.svg-outbreak-sky { fill: rgba(12, 24, 20, 0.24); stroke: none; }
+.svg-monitor { fill: #11161d; }
+.svg-virus { fill: var(--green); }
+.svg-virus-spikes { stroke: var(--green); stroke-width: 10px; }
+.svg-broken-statue { fill: #444c55; }
+.svg-crack-red { stroke: var(--red); }
+.svg-alert { fill: var(--red); }
+.svg-alert-word { fill: var(--white); font-size: 34px; stroke: var(--black); }
+
+.svg-hospital-wall { fill: rgba(216, 251, 255, 0.28); stroke: none; }
+.svg-bed { fill: #fffaf0; }
+.svg-pillow { fill: #d8fbff; }
+.svg-blanket { fill: #7bbcff; }
+.svg-vial { fill: rgba(255, 250, 240, 0.78); }
+.svg-liquid { fill: var(--green); }
+.svg-monitor-box { fill: #101820; }
+.svg-iv { stroke: var(--black); stroke-width: 8px; }
+.svg-cure-text { fill: var(--green); font-size: 40px; }
+
 .narration-card {
   position: relative;
   z-index: 5;
