@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Day the Clock Stopped</title>
+    <meta
+      name="description"
+      content="A comic-book style choose-your-own-adventure game about a mysterious stopwatch that controls time."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="screen-flash" aria-hidden="true"></div>
+    <main class="game-shell" aria-live="polite">
+      <header class="top-bar">
+        <a class="brand" href="#intro" aria-label="Restart The Day the Clock Stopped">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>The Day the Clock Stopped</span>
+        </a>
+        <div class="top-actions">
+          <button class="icon-button" id="backButton" type="button" aria-label="Go to previous scene" title="Back">
+            <span aria-hidden="true">‹</span>
+          </button>
+          <button class="icon-button" id="restartButton" type="button" aria-label="Restart story" title="Restart">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="comic-book" id="comicBook">
+        <div class="story-panel" id="storyPanel">
+          <div class="panel-art" id="panelArt" aria-hidden="true">
+            <div class="scene-layer scene-sky"></div>
+            <div class="scene-layer scene-city"></div>
+            <div class="scene-layer scene-theater"></div>
+            <div class="scene-layer scene-clock"></div>
+            <div class="scene-layer scene-effects"></div>
+          </div>
+
+          <article class="narration-card">
+            <div class="issue-row">
+              <p class="scene-kicker" id="sceneKicker">Issue 01</p>
+              <p class="path-label" id="pathLabel">Origin</p>
+            </div>
+            <h1 id="sceneTitle">The Day the Clock Stopped</h1>
+            <div class="story-copy" id="storyCopy"></div>
+          </article>
+        </div>
+
+        <section class="choice-panel" aria-label="Story choices">
+          <div class="choice-header">
+            <p>Choose the next panel</p>
+            <div class="progress-dots" id="progressDots" aria-label="Story progress"></div>
+          </div>
+          <div class="choices" id="choices"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
