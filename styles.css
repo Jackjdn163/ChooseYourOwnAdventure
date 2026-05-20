@@ -1955,8 +1955,10 @@ button {
 .svg-plant { fill: #202521; }
 .svg-tower { fill: #aab0aa; }
 .svg-car { fill: #6f725e; }
+.svg-car-top { fill: #5d624f; }
 .svg-wheel { fill: var(--black); }
 .svg-window { fill: rgba(216, 251, 255, 0.62); }
+.svg-headlight { fill: #ffd56f; }
 .svg-sign { fill: #ffd56f; }
 .svg-sign-dot { fill: var(--black); stroke: none; }
 .svg-date { font-size: 54px; }
@@ -1987,11 +1989,17 @@ button {
 .svg-paper-line { stroke: var(--black); stroke-width: 7px; }
 .svg-stamp { fill: var(--red); font-size: 36px; }
 .svg-person { fill: #15110d; }
+.svg-person-head { fill: #fff2d0; }
 .svg-caption { font-size: 34px; }
 
 .svg-night { fill: #08090f; }
+.svg-reactor {
+  filter: saturate(1.08) brightness(1.12);
+}
+.svg-blast-rays { fill: none; stroke: #ffd56f; stroke-linecap: round; stroke-width: 9px; }
 .svg-fire-glow { fill: rgba(228, 55, 55, 0.72); stroke: none; }
 .svg-fire { fill: #ffd56f; }
+.svg-inner-fire { fill: #fffaf0; }
 .svg-plant-dark { fill: #080606; }
 .svg-crack,
 .svg-crack-red { stroke: #ffd56f; stroke-width: 9px; }
@@ -2006,8 +2014,13 @@ button {
 .svg-pedestal { fill: #ffd56f; }
 .svg-ship,
 .svg-ship-small { fill: #d8fbff; }
+.svg-ship-glow { fill: rgba(51, 214, 255, 0.34); stroke: none; }
 
 .svg-outbreak-sky { fill: rgba(12, 24, 20, 0.24); stroke: none; }
+.svg-outbreak {
+  filter: saturate(1.08) brightness(1.18);
+}
+.svg-outbreak-skyline { fill: rgba(7, 6, 6, 0.8); }
 .svg-monitor { fill: #11161d; }
 .svg-virus { fill: var(--green); }
 .svg-virus-spikes { stroke: var(--green); stroke-width: 10px; }
@@ -2017,13 +2030,17 @@ button {
 .svg-alert-word { fill: var(--white); font-size: 34px; stroke: var(--black); }
 
 .svg-hospital-wall { fill: rgba(216, 251, 255, 0.28); stroke: none; }
+.svg-hospital {
+  filter: saturate(1.05) brightness(1.05);
+}
 .svg-bed { fill: #fffaf0; }
 .svg-pillow { fill: #d8fbff; }
 .svg-blanket { fill: #7bbcff; }
 .svg-vial { fill: rgba(255, 250, 240, 0.78); }
 .svg-liquid { fill: var(--green); }
 .svg-monitor-box { fill: #101820; }
-.svg-iv { stroke: var(--black); stroke-width: 8px; }
+.svg-iv,
+.svg-syringe { stroke: var(--black); stroke-width: 8px; }
 .svg-cure-text { fill: var(--green); font-size: 40px; }
 
 .narration-card {

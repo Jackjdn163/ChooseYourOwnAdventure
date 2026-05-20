@@ -56,10 +56,12 @@
                 <path class="svg-plant" d="M315 410 L315 245 L360 245 L360 410 Z M430 410 L430 205 L480 205 L480 410 Z M242 410 L242 302 L548 302 L548 410 Z"></path>
                 <path class="svg-tower" d="M120 410 C132 318 132 258 106 180 L188 180 C162 258 162 318 174 410 Z"></path>
                 <path class="svg-tower" d="M500 410 C512 318 512 258 486 180 L568 180 C542 258 542 318 554 410 Z"></path>
-                <path class="svg-car" d="M62 475 L105 425 L207 425 L246 475 Z"></path>
-                <circle class="svg-wheel" cx="104" cy="478" r="20"></circle>
-                <circle class="svg-wheel" cx="205" cy="478" r="20"></circle>
-                <path class="svg-window" d="M116 432 L145 402 L182 432 Z"></path>
+                <path class="svg-car" d="M47 468 L70 430 L118 414 L194 417 L236 446 L263 468 L252 491 L62 491 Z"></path>
+                <path class="svg-car-top" d="M99 420 L130 382 L181 386 L211 423 Z"></path>
+                <path class="svg-window" d="M113 418 L136 391 L156 393 L156 421 Z M165 394 L181 396 L200 421 L165 421 Z"></path>
+                <path class="svg-headlight" d="M239 455 L260 461 L252 472 L231 467 Z"></path>
+                <circle class="svg-wheel" cx="96" cy="491" r="22"></circle>
+                <circle class="svg-wheel" cx="214" cy="491" r="22"></circle>
                 <path class="svg-sign" d="M514 455 L565 360 L616 455 Z"></path>
                 <circle class="svg-sign-dot" cx="565" cy="425" r="9"></circle>
                 <text class="svg-date" x="64" y="373">1986</text>
@@ -78,14 +80,19 @@
                 <rect class="svg-paper" x="280" y="132" width="160" height="215" transform="rotate(-6 360 240)"></rect>
                 <path class="svg-paper-line" d="M315 195 L405 185 M310 230 L415 220 M306 265 L390 257"></path>
                 <text class="svg-stamp" x="285" y="306" transform="rotate(-12 285 306)">CANCEL</text>
-                <path class="svg-person" d="M104 365 C115 315 167 315 178 365 Z M462 365 C473 315 525 315 536 365 Z"></path>
+                <circle class="svg-person-head" cx="134" cy="327" r="28"></circle>
+                <path class="svg-person" d="M86 365 C100 321 168 321 182 365 Z"></path>
+                <circle class="svg-person-head" cx="500" cy="327" r="28"></circle>
+                <path class="svg-person" d="M452 365 C466 321 534 321 548 365 Z"></path>
                 <text class="svg-caption" x="205" y="552">TEST STOPPED</text>
               </svg>
 
               <svg class="scene-svg svg-reactor" viewBox="0 0 640 600" role="img" aria-label="Reactor explosion at night">
                 <rect class="svg-night" x="0" y="0" width="640" height="600"></rect>
+                <path class="svg-blast-rays" d="M337 80 L337 10 M270 130 L214 78 M426 130 L486 72 M244 250 L178 270 M450 250 L528 270"></path>
                 <path class="svg-fire-glow" d="M335 64 C250 132 280 245 214 318 C307 304 340 386 432 327 C385 245 475 169 335 64 Z"></path>
                 <path class="svg-fire" d="M344 110 C294 174 326 238 260 305 C329 292 356 350 414 306 C374 238 431 178 344 110 Z"></path>
+                <path class="svg-inner-fire" d="M352 158 C320 207 338 247 300 292 C348 283 362 319 398 288 C373 246 406 205 352 158 Z"></path>
                 <path class="svg-plant-dark" d="M38 482 L38 390 L118 390 L118 324 L183 324 L183 390 L270 390 L270 214 L320 214 L320 390 L390 390 L390 260 L438 260 L438 390 L590 390 L590 482 Z"></path>
                 <path class="svg-crack" d="M322 238 L296 284 L334 290 L308 350 L372 272 L338 269 Z"></path>
                 <circle class="svg-siren" cx="100" cy="148" r="45"></circle>
@@ -99,13 +106,15 @@
                 <path class="svg-statue" d="M285 432 L302 252 L338 252 L355 432 Z M268 296 L320 228 L372 296 L344 316 L320 284 L296 316 Z"></path>
                 <circle class="svg-statue-head" cx="320" cy="202" r="31"></circle>
                 <rect class="svg-pedestal" x="230" y="432" width="180" height="64"></rect>
-                <path class="svg-ship" d="M64 154 C120 110 190 114 242 154 C194 187 112 187 64 154 Z"></path>
-                <path class="svg-ship-small" d="M430 238 C470 207 528 211 568 238 C530 260 466 260 430 238 Z"></path>
+                <path class="svg-ship" d="M52 150 C112 94 204 100 270 150 C219 189 112 193 52 150 Z"></path>
+                <path class="svg-ship-glow" d="M110 184 L210 184 L174 260 L145 260 Z"></path>
+                <path class="svg-ship-small" d="M420 230 C466 190 538 196 586 230 C540 260 468 263 420 230 Z"></path>
                 <text class="svg-caption" x="245" y="535">SAVIOR</text>
               </svg>
 
               <svg class="scene-svg svg-outbreak" viewBox="0 0 640 600" role="img" aria-label="Future outbreak city alert">
                 <rect class="svg-outbreak-sky" x="0" y="0" width="640" height="600"></rect>
+                <path class="svg-outbreak-skyline" d="M0 600 L0 390 L58 390 L58 300 L112 300 L112 600 M392 600 L392 355 L448 355 L448 265 L508 265 L508 600 M532 600 L532 325 L604 325 L604 600 Z"></path>
                 <rect class="svg-monitor" x="54" y="78" width="270" height="190"></rect>
                 <path class="svg-chart" d="M86 218 L126 178 L166 202 L206 124 L286 158"></path>
                 <circle class="svg-virus" cx="158" cy="402" r="58"></circle>
@@ -126,6 +135,7 @@
                 <rect class="svg-monitor-box" x="410" y="372" width="160" height="92"></rect>
                 <path class="svg-heartline" d="M430 420 L458 420 L470 392 L492 448 L507 420 L552 420"></path>
                 <path class="svg-iv" d="M152 120 V320 M124 120 H180 M134 150 H170 V250 H134 Z"></path>
+                <path class="svg-syringe" d="M292 300 L365 227 M336 226 L366 256 M276 286 L306 316 M364 228 L386 206"></path>
                 <text class="svg-cure-text" x="450" y="360">CURE</text>
               </svg>
               <span class="scene-object scene-object-main"></span>
