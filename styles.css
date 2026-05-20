@@ -2043,6 +2043,109 @@ button {
 .svg-syringe { stroke: var(--black); stroke-width: 8px; }
 .svg-cure-text { fill: var(--green); font-size: 40px; }
 
+/* Image artwork mode: final illustrated panels replace the earlier CSS/SVG sketches. */
+.scene-storage-room,
+.scene-chernobyl-road,
+.scene-warn-authorities,
+.scene-reactor-night,
+.scene-savior-city,
+.scene-outbreak-city,
+.scene-hospital-cure {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.scene-storage-room {
+  background-image: url("assets/scenes/intro.png");
+}
+
+.scene-chernobyl-road {
+  background-image: url("assets/scenes/past.png");
+}
+
+.scene-warn-authorities {
+  background-image: url("assets/scenes/authorities.png");
+}
+
+.scene-reactor-night {
+  background-image: url("assets/scenes/reactor.png");
+}
+
+.scene-savior-city {
+  background-image: url("assets/scenes/future.png");
+}
+
+.scene-outbreak-city {
+  background-image: url("assets/scenes/outbreak.png");
+}
+
+.scene-hospital-cure {
+  background-image: url("assets/scenes/hospital.png");
+}
+
+.scene-storage-room::before,
+.scene-storage-room::after,
+.scene-chernobyl-road::before,
+.scene-chernobyl-road::after,
+.scene-warn-authorities::before,
+.scene-warn-authorities::after,
+.scene-reactor-night::before,
+.scene-reactor-night::after,
+.scene-savior-city::before,
+.scene-savior-city::after,
+.scene-outbreak-city::before,
+.scene-outbreak-city::after,
+.scene-hospital-cure::before,
+.scene-hospital-cure::after {
+  display: none;
+}
+
+.scene-storage-room .scene-sky,
+.scene-storage-room .scene-city,
+.scene-storage-room .scene-theater,
+.scene-storage-room .scene-clock,
+.scene-storage-room .scene-illustration,
+.scene-storage-room .scene-effects,
+.scene-chernobyl-road .scene-sky,
+.scene-chernobyl-road .scene-city,
+.scene-chernobyl-road .scene-theater,
+.scene-chernobyl-road .scene-clock,
+.scene-chernobyl-road .scene-illustration,
+.scene-chernobyl-road .scene-effects,
+.scene-warn-authorities .scene-sky,
+.scene-warn-authorities .scene-city,
+.scene-warn-authorities .scene-theater,
+.scene-warn-authorities .scene-clock,
+.scene-warn-authorities .scene-illustration,
+.scene-warn-authorities .scene-effects,
+.scene-reactor-night .scene-sky,
+.scene-reactor-night .scene-city,
+.scene-reactor-night .scene-theater,
+.scene-reactor-night .scene-clock,
+.scene-reactor-night .scene-illustration,
+.scene-reactor-night .scene-effects,
+.scene-savior-city .scene-sky,
+.scene-savior-city .scene-city,
+.scene-savior-city .scene-theater,
+.scene-savior-city .scene-clock,
+.scene-savior-city .scene-illustration,
+.scene-savior-city .scene-effects,
+.scene-outbreak-city .scene-sky,
+.scene-outbreak-city .scene-city,
+.scene-outbreak-city .scene-theater,
+.scene-outbreak-city .scene-clock,
+.scene-outbreak-city .scene-illustration,
+.scene-outbreak-city .scene-effects,
+.scene-hospital-cure .scene-sky,
+.scene-hospital-cure .scene-city,
+.scene-hospital-cure .scene-theater,
+.scene-hospital-cure .scene-clock,
+.scene-hospital-cure .scene-illustration,
+.scene-hospital-cure .scene-effects {
+  display: none;
+}
+
 .narration-card {
   position: relative;
   z-index: 5;
