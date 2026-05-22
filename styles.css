@@ -176,7 +176,7 @@ button {
   border-right: 5px solid var(--black);
   background:
     linear-gradient(180deg, rgba(7, 6, 6, 0.1), rgba(7, 6, 6, 0.16)),
-    url("assets/scenes/intro.png") center / cover no-repeat;
+    url("assets/scenes/cover.png") center / cover no-repeat;
 }
 
 .cover-copy {
