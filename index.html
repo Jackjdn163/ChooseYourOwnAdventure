@@ -14,7 +14,7 @@
     <div class="screen-flash" aria-hidden="true"></div>
     <main class="game-shell" aria-live="polite">
       <header class="top-bar">
-        <a class="brand" href="#intro" aria-label="Restart The Day the Clock Stopped">
+        <a class="brand" href="#start" aria-label="Open The Day the Clock Stopped cover">
           <span class="brand-mark" aria-hidden="true"></span>
           <span>The Day the Clock Stopped</span>
         </a>
@@ -28,7 +28,20 @@
         </div>
       </header>
 
-      <section class="comic-book" id="comicBook">
+      <section class="start-screen" id="startScreen">
+        <div class="cover-art" aria-hidden="true"></div>
+        <article class="cover-copy">
+          <p class="scene-kicker">Choose Your Fate</p>
+          <h1>The Day the Clock Stopped</h1>
+          <p>
+            A mysterious stopwatch freezes the world and opens two impossible paths:
+            rewrite the past or face the future.
+          </p>
+          <button class="begin-button" id="beginButton" type="button">Begin Your Adventure</button>
+        </article>
+      </section>
+
+      <section class="comic-book" id="comicBook" hidden>
         <div class="story-panel" id="storyPanel">
           <div class="panel-art" id="panelArt" aria-hidden="true">
             <div class="scene-layer scene-sky"></div>

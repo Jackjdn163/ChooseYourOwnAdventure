@@ -127,15 +127,37 @@ const pathLabel = document.querySelector("#pathLabel");
 const choices = document.querySelector("#choices");
 const dots = document.querySelector("#progressDots");
 const backButton = document.querySelector("#backButton");
+const beginButton = document.querySelector("#beginButton");
+const comicBook = document.querySelector("#comicBook");
 const restartButton = document.querySelector("#restartButton");
 const flash = document.querySelector(".screen-flash");
+const startScreen = document.querySelector("#startScreen");
 
-let currentScene = "intro";
+let currentScene = "start";
 let historyStack = [];
+
+function showStart(direction = "back") {
+  currentScene = "start";
+  historyStack = [];
+  startScreen.hidden = false;
+  comicBook.hidden = true;
+  backButton.disabled = true;
+
+  flash.classList.remove("is-active");
+  if (direction === "forward") {
+    window.requestAnimationFrame(() => flash.classList.add("is-active"));
+  }
+
+  if (window.location.hash !== "#start") {
+    window.history.pushState(null, "", "#start");
+  }
+}
 
 function renderScene(sceneId, direction = "forward") {
   const scene = scenes[sceneId];
   currentScene = sceneId;
+  startScreen.hidden = true;
+  comicBook.hidden = false;
 
   panel.classList.remove("is-turning");
   flash.classList.remove("is-active");
@@ -157,8 +179,7 @@ function renderScene(sceneId, direction = "forward") {
     choices.classList.add("ending-actions");
     choices.append(
       makeEndingButton(scene.ending, "Restart", () => {
-        historyStack = [];
-        renderScene("intro", "back");
+        showStart();
       }),
       makeEndingButton("Try another path", "Go Back", goBack)
     );
@@ -170,7 +191,7 @@ function renderScene(sceneId, direction = "forward") {
   }
 
   renderProgress();
-  backButton.disabled = historyStack.length === 0;
+  backButton.disabled = historyStack.length === 0 && sceneId !== "intro";
   if (window.location.hash !== `#${sceneId}`) {
     window.history.pushState(null, "", `#${sceneId}`);
   }
@@ -219,29 +240,34 @@ function goBack() {
   const previous = historyStack.pop();
   if (previous) {
     renderScene(previous, "back");
+  } else if (currentScene !== "start") {
+    showStart();
   }
 }
 
 backButton.addEventListener("click", goBack);
 
-restartButton.addEventListener("click", () => {
+beginButton.addEventListener("click", () => {
   historyStack = [];
-  renderScene("intro", "back");
+  renderScene("intro");
+});
+
+restartButton.addEventListener("click", () => {
+  showStart();
 });
 
 window.addEventListener("keydown", (event) => {
   const scene = scenes[currentScene];
 
   if (event.key === "Escape") {
-    historyStack = [];
-    renderScene("intro", "back");
+    showStart();
   }
 
   if (event.key === "Backspace") {
     goBack();
   }
 
-  if (!scene.choices) {
+  if (!scene || !scene.choices) {
     return;
   }
 
@@ -256,11 +282,17 @@ window.addEventListener("keydown", (event) => {
 
 window.addEventListener("hashchange", () => {
   const sceneId = window.location.hash.replace("#", "");
-  if (scenes[sceneId] && sceneId !== currentScene) {
+  if (sceneId === "start") {
+    showStart();
+  } else if (scenes[sceneId] && sceneId !== currentScene) {
     historyStack = [];
     renderScene(sceneId, "back");
   }
 });
 
 const hashScene = window.location.hash.replace("#", "");
-renderScene(scenes[hashScene] ? hashScene : "intro", "back");
+if (scenes[hashScene]) {
+  renderScene(hashScene, "back");
+} else {
+  showStart();
+}

@@ -49,6 +49,10 @@ button {
   font: inherit;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .game-shell {
   width: min(1180px, calc(100vw - 28px));
   min-height: 100vh;
@@ -139,6 +143,106 @@ button {
 .icon-button:disabled {
   cursor: not-allowed;
   opacity: 0.38;
+}
+
+.start-screen {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(340px, 1.1fr);
+  min-height: 690px;
+  overflow: hidden;
+  border: 5px solid var(--black);
+  border-radius: var(--panel-radius);
+  background: var(--paper);
+  box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.55);
+  isolation: isolate;
+}
+
+.start-screen::before {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(rgba(7, 6, 6, 0.22) 1px, transparent 1.5px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.12), transparent 32%, transparent 72%, rgba(0, 0, 0, 0.1));
+  background-size: 6px 6px, auto;
+  mix-blend-mode: multiply;
+}
+
+.cover-art {
+  min-height: 680px;
+  border-right: 5px solid var(--black);
+  background:
+    linear-gradient(180deg, rgba(7, 6, 6, 0.1), rgba(7, 6, 6, 0.16)),
+    url("assets/scenes/intro.png") center / cover no-repeat;
+}
+
+.cover-copy {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: clamp(26px, 5vw, 64px);
+  background:
+    linear-gradient(135deg, rgba(255, 250, 240, 0.95), rgba(255, 213, 111, 0.9)),
+    radial-gradient(rgba(23, 18, 15, 0.17) 1px, transparent 1px);
+  background-size: auto, 7px 7px;
+}
+
+.cover-copy h1 {
+  margin: 8px 0 0;
+}
+
+.cover-copy p:not(.scene-kicker) {
+  max-width: 42ch;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.begin-button {
+  position: relative;
+  align-self: flex-start;
+  min-height: 70px;
+  border: 5px solid var(--black);
+  border-radius: var(--panel-radius);
+  padding: 16px 58px 16px 22px;
+  color: var(--black);
+  background:
+    radial-gradient(rgba(255, 250, 240, 0.45) 1px, transparent 1.4px),
+    linear-gradient(135deg, #ffd56f, #33d6ff);
+  background-size: 6px 6px, auto;
+  box-shadow: 8px 8px 0 var(--black);
+  cursor: pointer;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.begin-button::after {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  content: "";
+  border-top: 7px solid var(--black);
+  border-right: 7px solid var(--black);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.begin-button:hover,
+.begin-button:focus-visible {
+  transform: translate(-3px, -3px) rotate(-0.4deg);
+  box-shadow: 11px 11px 0 var(--black);
+  filter: saturate(1.08);
+  outline: none;
 }
 
 .comic-book {
@@ -2401,6 +2505,17 @@ h1 {
     padding-top: 10px;
   }
 
+  .start-screen {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .cover-art {
+    min-height: clamp(360px, 72vw, 520px);
+    border-right: 0;
+    border-bottom: 5px solid var(--black);
+  }
+
   .story-panel {
     grid-template-columns: 1fr;
     min-height: auto;
@@ -2434,6 +2549,10 @@ h1 {
   .brand-mark {
     width: 30px;
     height: 30px;
+  }
+
+  .begin-button {
+    width: 100%;
   }
 
   .choices,
